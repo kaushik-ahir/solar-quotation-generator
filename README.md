@@ -36,10 +36,6 @@ npm start
 
 Open **http://localhost:5000** in your browser.
 
-Default seeded admin credentials:
-- **Email:** `admin@solarquote.local`
-- **Password:** `Admin@12345`
-
 ## Running Tests
 
 ```powershell
