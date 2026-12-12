@@ -227,7 +227,20 @@ describe('Solar Quotation Generator API Integration', () => {
       });
     expect(pdfRes.status).toBe(200);
     expect(pdfRes.headers['content-type']).toContain('application/pdf');
+    expect(pdfRes.headers['content-disposition']).toContain('inline');
     expect(pdfRes.body.subarray(0, 5).toString('utf8')).toBe('%PDF-');
     expect(pdfRes.body.length).toBeGreaterThan(10000);
+
+    const downloadRes = await agent
+      .get(`/api/v1/quotations/${quotationId}/pdf?download=true`)
+      .buffer(true)
+      .parse((res, cb) => {
+        const chunks = [];
+        res.on('data', (c) => chunks.push(c));
+        res.on('end', () => cb(null, Buffer.concat(chunks)));
+      });
+    expect(downloadRes.status).toBe(200);
+    expect(downloadRes.headers['content-disposition']).toContain('attachment');
+    expect(downloadRes.body.subarray(0, 5).toString('utf8')).toBe('%PDF-');
   }, 60000);
 });

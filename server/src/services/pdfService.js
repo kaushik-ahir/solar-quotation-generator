@@ -39,7 +39,7 @@ export async function generateQuotationPdfBuffer(quotation) {
     }
 
     const page = await browser.newPage();
-    await page.setContent(html, { waitUntil: 'networkidle0' });
+    await page.setContent(html, { waitUntil: 'domcontentloaded' });
     const pdfUint8 = await page.pdf({
       format: 'A4',
       printBackground: true,
